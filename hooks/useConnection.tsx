@@ -1,20 +1,24 @@
-import { TokenSource, TokenSourceBase, TokenSourceResponseObject } from 'livekit-client';
-import { createContext, useContext, useMemo, useState } from 'react';
-import { SessionProvider, useSession } from '@livekit/components-react';
+import {
+  TokenSource,
+  TokenSourceBase,
+  TokenSourceResponseObject,
+} from "livekit-client";
+import { createContext, useContext, useMemo, useState } from "react";
+import { SessionProvider, useSession } from "@livekit/components-react";
 
 // TODO: Add your Sandbox ID here
-const sandboxID = '';
+const sandboxID = "";
 
 // The name of the agent you wish to be dispatched.
-const agentName = undefined
+const agentName = undefined;
 
 // NOTE: If you prefer not to use LiveKit Sandboxes for testing, you can generate your
 // tokens manually by visiting https://cloud.livekit.io/projects/p_/settings/keys
 // and using one of your API Keys to generate a token with custom TTL and permissions.
 
 // For use without a token server.
-const hardcodedUrl = '';
-const hardcodedToken = '';
+const hardcodedUrl = "";
+const hardcodedToken = "";
 
 interface ConnectionContextType {
   isConnectionActive: boolean;
@@ -31,7 +35,7 @@ const ConnectionContext = createContext<ConnectionContextType>({
 export function useConnection() {
   const ctx = useContext(ConnectionContext);
   if (!ctx) {
-    throw new Error('useConnection must be used within a ConnectionProvider');
+    throw new Error("useConnection must be used within a ConnectionProvider");
   }
   return ctx;
 }
@@ -45,16 +49,14 @@ export function ConnectionProvider({ children }: ConnectionProviderProps) {
 
   const tokenSource = useMemo(() => {
     if (sandboxID) {
-      return TokenSource.sandboxTokenServer(sandboxID)
+      return TokenSource.sandboxTokenServer(sandboxID);
     } else {
-      return TokenSource.literal(
-        {
-          serverUrl: hardcodedUrl,
-          participantToken: hardcodedToken,
-        } satisfies TokenSourceResponseObject
-      )
+      return TokenSource.literal({
+        serverUrl: hardcodedUrl,
+        participantToken: hardcodedToken,
+      } satisfies TokenSourceResponseObject);
     }
-  }, [sandboxID, hardcodedUrl, hardcodedToken])
+  }, [sandboxID, hardcodedUrl, hardcodedToken]);
 
   const session = useSession(
     tokenSource,
@@ -79,7 +81,9 @@ export function ConnectionProvider({ children }: ConnectionProviderProps) {
 
   return (
     <SessionProvider session={session}>
-      <ConnectionContext.Provider value={value}>{children}</ConnectionContext.Provider>
+      <ConnectionContext.Provider value={value}>
+        {children}
+      </ConnectionContext.Provider>
     </SessionProvider>
   );
 }
